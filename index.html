@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Pencarian</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+    }
+    .search-container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+    .search-container h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input[type="text"] {
+      width: 80%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #555;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-container">
+    <h1>Pencarian</h1>
+    <input type="text" id="searchInput" placeholder="Ketik kata kunci..." />
+    <button onclick="search()">Cari</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function search() {
+      const query = document.getElementById('searchInput').value.trim();
+      const resultDiv = document.getElementById('result');
+      if(query === '') {
+        resultDiv.textContent = 'Masukkan kata kunci pencarian dulu ya!';
+      } else {
+        // Contoh hasil pencarian (bisa diganti dengan API)
+        resultDiv.textContent = `Hasil pencarian untuk: "${query}"`;
+      }
+    }
+  </script>
+
+</body>
+</html>
